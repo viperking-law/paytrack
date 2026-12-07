@@ -1,0 +1,9 @@
+/* PayTrack custom stylesheet */
+:root {
+    --pt-primary: #0d6efd;
+    --pt-sidebar-width: 250px;
+}
+
+body {
+    background-color: #f8f9fa;
+}

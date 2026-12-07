@@ -1,0 +1,15 @@
+# PayTrack Engineering & Decision Log
+
+This document records architectural decisions, environment findings, and phase progress for future reference.
+
+## Decisions Made
+
+1. **Test Runner (Phase 1a)**: Since `PAYTRACK_CONSOLIDATED_PROMPT.md` restricts Composer packages to `phpmailer/phpmailer`, `dompdf/dompdf`, and `vlucas/phpdotenv` without additional approvals, we implemented a lightweight, zero-dependency PSR-4 unit test runner in `tests/Support/TestRunner.php` and `tests/run.php` that enforces the `_test` database name and non-production guards.
+2. **PHPMailer Version Constraint**: `composer.json` uses `"phpmailer/phpmailer": "^6.9 || ^7.0"` because Composer 2.11 security advisory checks block unpatched 6.x versions and resolve cleanly to `phpmailer/phpmailer` `v7.4.1`.
+3. **Frontend Vendor Pinning**: Bootstrap `5.3.3`, Bootstrap Icons `1.11.3`, and Chart.js `4.4.4` are vendored locally under `public/assets/vendor/` with zero CDN dependencies.
+4. **Stripe-Ready Subscriptions**: `subscriptions` includes nullable `external_provider` and `external_subscription_id` columns so Stripe can be integrated post-MVP without schema redesign.
+5. **Migration Tracking**: `scripts/migrate.php` creates and checks `schema_migrations` so ordered SQL migrations (`001_identity.sql`, `002_businesses_and_subscriptions.sql`, `003_vat_and_audit.sql`) apply idempotently from an empty MySQL 8 database.
+
+## Phase Status
+
+- **Phase 1a (Foundation)**: Files implemented. Pending environment prerequisites for Gate A verification: `php8.3-bcmath`, `php8.3-mysql`, `php8.3-gd`, and MySQL 8.0+ server.

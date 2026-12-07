@@ -1,0 +1,11 @@
+# Deny direct access to all internal directories and dotfiles
+Options -Indexes
+
+<FilesMatch "^\.env">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(app|config|database|resources|routes|scripts|storage|tests|vendor)/ - [F,L]
+</IfModule>

@@ -1,0 +1,11 @@
+/vendor/
+/.env
+/.phpunit.result.cache
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/invoices/*
+!/storage/invoices/.gitkeep
+/storage/uploads/*
+!/storage/uploads/.gitkeep
+.DS_Store
+Thumbs.db
