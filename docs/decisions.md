@@ -9,7 +9,11 @@ This document records architectural decisions, environment findings, and phase p
 3. **Frontend Vendor Pinning**: Bootstrap `5.3.3`, Bootstrap Icons `1.11.3`, and Chart.js `4.4.4` are vendored locally under `public/assets/vendor/` with zero CDN dependencies.
 4. **Stripe-Ready Subscriptions**: `subscriptions` includes nullable `external_provider` and `external_subscription_id` columns so Stripe can be integrated post-MVP without schema redesign.
 5. **Migration Tracking**: `scripts/migrate.php` creates and checks `schema_migrations` so ordered SQL migrations (`001_identity.sql`, `002_businesses_and_subscriptions.sql`, `003_vat_and_audit.sql`) apply idempotently from an empty MySQL 8 database.
+6. **Strict Runtime Float Rejection (`MoneyService`)**: Monetary method parameters in `App\Services\MoneyService` are typed `mixed` and validated via `assertDecimalString()`, ensuring `float` and `int` inputs throw `InvalidArgumentException` even when called from files without `declare(strict_types=1)` (preventing silent PHP string coercion).
 
 ## Phase Status
 
-- **Phase 1a (Foundation)**: Files implemented. Pending environment prerequisites for Gate A verification: `php8.3-bcmath`, `php8.3-mysql`, `php8.3-gd`, and MySQL 8.0+ server.
+- **Phase 1a (Foundation) — Gate A PASSED**:
+  - PHP 8.3.6 with `bcmath`, `pdo_mysql`, `gd` verified.
+  - Migrations `001_identity.sql`, `002_businesses_and_subscriptions.sql`, `003_vat_and_audit.sql` applied cleanly to both `paytrack_test` and `paytrack`.
+  - Unit tests (`php tests/run.php`): 11 passed, 0 failed.

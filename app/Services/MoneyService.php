@@ -39,22 +39,22 @@ final class MoneyService
         return ltrim($trimmed, '+');
     }
 
-    public function add(string $a, string $b, int $scale = self::WORKING_SCALE): string
+    public function add(mixed $a, mixed $b, int $scale = self::WORKING_SCALE): string
     {
         return bcadd($this->assertDecimalString($a), $this->assertDecimalString($b), $scale);
     }
 
-    public function sub(string $a, string $b, int $scale = self::WORKING_SCALE): string
+    public function sub(mixed $a, mixed $b, int $scale = self::WORKING_SCALE): string
     {
         return bcsub($this->assertDecimalString($a), $this->assertDecimalString($b), $scale);
     }
 
-    public function mul(string $a, string $b, int $scale = self::WORKING_SCALE): string
+    public function mul(mixed $a, mixed $b, int $scale = self::WORKING_SCALE): string
     {
         return bcmul($this->assertDecimalString($a), $this->assertDecimalString($b), $scale);
     }
 
-    public function div(string $a, string $b, int $scale = self::WORKING_SCALE): string
+    public function div(mixed $a, mixed $b, int $scale = self::WORKING_SCALE): string
     {
         $left = $this->assertDecimalString($a);
         $right = $this->assertDecimalString($b);
@@ -66,29 +66,29 @@ final class MoneyService
         return bcdiv($left, $right, $scale);
     }
 
-    public function compare(string $a, string $b, int $scale = self::WORKING_SCALE): int
+    public function compare(mixed $a, mixed $b, int $scale = self::WORKING_SCALE): int
     {
         return bccomp($this->assertDecimalString($a), $this->assertDecimalString($b), $scale);
     }
 
-    public function isZero(string $value, int $scale = self::WORKING_SCALE): bool
+    public function isZero(mixed $value, int $scale = self::WORKING_SCALE): bool
     {
         return $this->compare($value, '0', $scale) === 0;
     }
 
-    public function isNegative(string $value, int $scale = self::WORKING_SCALE): bool
+    public function isNegative(mixed $value, int $scale = self::WORKING_SCALE): bool
     {
         return $this->compare($value, '0', $scale) < 0;
     }
 
-    public function min(string $a, string $b, int $scale = self::WORKING_SCALE): string
+    public function min(mixed $a, mixed $b, int $scale = self::WORKING_SCALE): string
     {
         $left = $this->assertDecimalString($a);
         $right = $this->assertDecimalString($b);
         return $this->compare($left, $right, $scale) <= 0 ? $left : $right;
     }
 
-    public function max(string $a, string $b, int $scale = self::WORKING_SCALE): string
+    public function max(mixed $a, mixed $b, int $scale = self::WORKING_SCALE): string
     {
         $left = $this->assertDecimalString($a);
         $right = $this->assertDecimalString($b);
@@ -98,7 +98,7 @@ final class MoneyService
     /**
      * Round half away from zero to the given scale.
      */
-    public function round(string $value, int $scale = self::MONEY_SCALE): string
+    public function round(mixed $value, int $scale = self::MONEY_SCALE): string
     {
         $normalized = $this->assertDecimalString($value);
         if ($scale < 0) {
@@ -138,7 +138,7 @@ final class MoneyService
         return $rounded;
     }
 
-    public function roundMoney(string $value): string
+    public function roundMoney(mixed $value): string
     {
         return $this->round($value, self::MONEY_SCALE);
     }
@@ -146,7 +146,7 @@ final class MoneyService
     /**
      * Display-only formatting (never feed formatted strings back into calculations).
      */
-    public function format(string $value, string $currencySymbol = '€'): string
+    public function format(mixed $value, string $currencySymbol = '€'): string
     {
         $rounded = $this->roundMoney($value);
         $negative = str_starts_with($rounded, '-');
