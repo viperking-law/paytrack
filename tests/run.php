@@ -7,6 +7,8 @@ require dirname(__DIR__) . '/vendor/autoload.php';
 use App\Core\BootstrapChecks;
 use App\Helpers\Config;
 use App\Helpers\Env;
+use Tests\Feature\AuthAndVerificationTest;
+use Tests\Feature\TenantIsolationTest;
 use Tests\Support\TestRunner;
 use Tests\Unit\EntitlementServiceTest;
 use Tests\Unit\MoneyServiceTest;
@@ -39,6 +41,8 @@ $exitCode = $runner->run([
     new MoneyServiceTest(),
     new TaxServiceTest(),
     new EntitlementServiceTest(),
+    new AuthAndVerificationTest(),
+    new TenantIsolationTest(),
 ]);
 
 exit($exitCode);

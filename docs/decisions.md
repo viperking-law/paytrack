@@ -11,9 +11,15 @@ This document records architectural decisions, environment findings, and phase p
 5. **Migration Tracking**: `scripts/migrate.php` creates and checks `schema_migrations` so ordered SQL migrations (`001_identity.sql`, `002_businesses_and_subscriptions.sql`, `003_vat_and_audit.sql`) apply idempotently from an empty MySQL 8 database.
 6. **Strict Runtime Float Rejection (`MoneyService`)**: Monetary method parameters in `App\Services\MoneyService` are typed `mixed` and validated via `assertDecimalString()`, ensuring `float` and `int` inputs throw `InvalidArgumentException` even when called from files without `declare(strict_types=1)` (preventing silent PHP string coercion).
 
+7. **EmailService Test Transport**: `App\Services\EmailService` accepts an optional callable `$testTransport` so feature tests can verify verification/reset token issuance without external SMTP or logging plaintext tokens.
+8. **VAT Profile Placeholder Wording**: `App\Services\VatProfileService` marks KOR confirmation and exempt wording as `PENDING VERIFICATION` until `docs/dutch_tax_compliance.md` is completed at the Legal Gate.
+
 ## Phase Status
 
 - **Phase 1a (Foundation) — Gate A PASSED**:
   - PHP 8.3.6 with `bcmath`, `pdo_mysql`, `gd` verified.
   - Migrations `001_identity.sql`, `002_businesses_and_subscriptions.sql`, `003_vat_and_audit.sql` applied cleanly to both `paytrack_test` and `paytrack`.
   - Unit tests (`php tests/run.php`): 11 passed, 0 failed.
+- **Phase 1b (Authentication & Business Setup) — Gate B PASSED**:
+  - Auth, email verification, rate limiting, password reset session invalidation, business/VAT settings, subscription banner, and `scripts/create_admin.php` implemented.
+  - Full test suite (`php tests/run.php`): 16 passed, 0 failed (11 unit + 5 auth/verification/tenant-isolation feature tests).
