@@ -23,3 +23,6 @@ This document records architectural decisions, environment findings, and phase p
 - **Phase 1b (Authentication & Business Setup) — Gate B PASSED**:
   - Auth, email verification, rate limiting, password reset session invalidation, business/VAT settings, subscription banner, and `scripts/create_admin.php` implemented.
   - Full test suite (`php tests/run.php`): 16 passed, 0 failed (11 unit + 5 auth/verification/tenant-isolation feature tests).
+- **Phase 1c (Admin) — Gate C PASSED**:
+  - `AdminRepository` (explicitly excluding invoice content, customer lists, and payment details), `AdminService`, `AdminController`, admin views, and `/admin/*` routes behind `AdminMiddleware`.
+  - Full test suite (`php tests/run.php`): 19 passed, 0 failed (including `AdminAuthorizationTest`: normal user denied & audited, plan assignment/suspension/reactivation, last-admin demotion guard).
