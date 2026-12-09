@@ -26,3 +26,5 @@ This document records architectural decisions, environment findings, and phase p
 - **Phase 1c (Admin) — Gate C PASSED**:
   - `AdminRepository` (explicitly excluding invoice content, customer lists, and payment details), `AdminService`, `AdminController`, admin views, and `/admin/*` routes behind `AdminMiddleware`.
   - Full test suite (`php tests/run.php`): 19 passed, 0 failed (including `AdminAuthorizationTest`: normal user denied & audited, plan assignment/suspension/reactivation, last-admin demotion guard).
+- **Legal Gate — `docs/dutch_tax_compliance.md` READY FOR REVIEW**:
+  - Researched all 7 required Dutch VAT & invoicing topics from Belastingdienst (`belastingdienst.nl`, accessed 2026-12-09) and documented implications and open questions.
