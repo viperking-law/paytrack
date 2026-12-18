@@ -89,6 +89,10 @@ final class AuthController extends BaseController
                 return $this->redirect('/verify-email');
             }
 
+            if (($result['user']['role'] ?? 'user') === 'admin' && empty($result['business'])) {
+                return $this->redirect('/admin');
+            }
+
             return $this->redirect('/dashboard');
         } catch (Throwable $e) {
             $this->flash('danger', $e->getMessage());

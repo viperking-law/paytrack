@@ -9,7 +9,10 @@ final class GuestMiddleware
     public function handle(callable $next): void
     {
         if (!empty($_SESSION['user_id'])) {
-            header('Location: /dashboard');
+            $target = (($_SESSION['user_role'] ?? 'user') === 'admin' && empty($_SESSION['business_id']))
+                ? '/admin'
+                : '/dashboard';
+            header('Location: ' . $target);
             return;
         }
 
