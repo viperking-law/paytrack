@@ -31,3 +31,7 @@ This document records architectural decisions, environment findings, and phase p
 - **Phase 2 (Core Business) — Gate D PASSED**:
   - Migration `004_core_business.sql`, `CustomerRepository`, `InvoiceRepository`, `PaymentRepository`, `InvoiceService`, `PaymentService`, `PdfService`, controllers, views, and routes implemented.
   - Full test suite (`php tests/run.php`): 22 passed, 0 failed (tax, snapshots, immutability, Starter 10-active-invoice limit + release on pay/cancel, partial payments, overpayment rejection, voiding, PDF-equals-DB & cross-tenant denial).
+- **Phases 3–6 (Automation, Reporting, Uploads, Seeder, Hardening) — Gates E & F PASSED**:
+  - Migration `005_automation_and_uploads.sql`, `ReminderService`, `ReportService`, `UploadService`, `DevelopmentSeeder`, cron scripts (`send_scheduled_reminders.php`, `expire_subscriptions_sync.php`), and `scripts/seed.php` implemented.
+  - Full test suite (`php tests/run.php`): **25 passed, 0 failed** (including Gate E duplicate/Starter-cron-block tests, Gate F report reconciliation to seeded data, upload MIME/signature/tenant-isolation tests, and idempotent `DevelopmentSeeder`).
+  - **Admin 2FA Design**: `AuthService` and `AdminMiddleware` isolate admin authentication (`3` failures / `30`-minute lock, `15`-minute idle timeout) so TOTP 2FA (`users.totp_secret_encrypted` + `$_SESSION['admin_2fa_verified_at']`) can be inserted between password verification and `AdminMiddleware` without altering tenant flows.

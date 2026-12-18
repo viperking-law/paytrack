@@ -15,7 +15,7 @@ require __DIR__ . '/../partials/subscription_banner.php';
 </div>
 <?php endif; ?>
 
-<div class="row g-4">
+<div class="row g-4 mb-4">
     <div class="col-md-6">
         <div class="card shadow-sm h-100">
             <div class="card-body">
@@ -41,3 +41,35 @@ require __DIR__ . '/../partials/subscription_banner.php';
         </div>
     </div>
 </div>
+
+<?php if (!empty($reportSummary)): ?>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h2 class="h5 mb-3">This Month: Invoiced vs. Received (&euro;)</h2>
+        <canvas id="ptDashboardChart" height="90"></canvas>
+    </div>
+</div>
+<script src="/assets/vendor/chartjs/4.4.4/chart.umd.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const ctx = document.getElementById('ptDashboardChart');
+    if (!ctx || typeof Chart === 'undefined') return;
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Invoiced', 'Received', 'Open Receivables'],
+            datasets: [{
+                label: 'Amount (EUR)',
+                data: [
+                    <?= json_encode((float) $reportSummary['invoiced_total']) ?>,
+                    <?= json_encode((float) $reportSummary['received_total']) ?>,
+                    <?= json_encode((float) $reportSummary['outstanding_total']) ?>
+                ],
+                backgroundColor: ['#0d6efd', '#198754', '#ffc107']
+            }]
+        },
+        options: { responsive: true, plugins: { legend: { display: false } } }
+    });
+});
+</script>
+<?php endif; ?>

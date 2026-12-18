@@ -57,10 +57,41 @@ final class EmailService
         ]);
     }
 
+    public function sendInvoiceEmail(
+        string $toEmail,
+        string $toName,
+        string $invoiceNumber,
+        string $pdfBytes,
+        string $totalFormatted
+    ): void {
+        $subject = "Invoice {$invoiceNumber} from PayTrack";
+        $body = "Hello {$toName},\n\n"
+            . "Please find attached invoice {$invoiceNumber} for {$totalFormatted}.\n\n"
+            . "Thank you for your business.\n";
+
+        $this->send($toEmail, $toName, $subject, $body, [
+            'type' => 'invoice_email',
+            'invoice_number' => $invoiceNumber,
+        ], [
+            'content' => $pdfBytes,
+            'filename' => $invoiceNumber . '.pdf',
+            'mime' => 'application/pdf',
+        ]);
+    }
+
     /**
      * @param array<string, mixed> $meta
      */
-    private function send(string $toEmail, string $toName, string $subject, string $body, array $meta = []): void
+    public function sendReminderEmail(string $toEmail, string $toName, string $subject, string $body, array $meta = []): void
+    {
+        $this->send($toEmail, $toName, $subject, $body, array_merge(['type' => 'payment_reminder'], $meta));
+    }
+
+    /**
+     * @param array<string, mixed> $meta
+     * @param array{content: string, filename: string, mime: string}|null $attachment
+     */
+    private function send(string $toEmail, string $toName, string $subject, string $body, array $meta = [], ?array $attachment = null): void
     {
         if ($this->testTransport !== null) {
             ($this->testTransport)($toEmail, $toName, $subject, $body, $meta);
@@ -103,6 +134,10 @@ final class EmailService
             $mail->Subject = $subject;
             $mail->Body = $body;
             $mail->CharSet = 'UTF-8';
+
+            if ($attachment !== null) {
+                $mail->addStringAttachment($attachment['content'], $attachment['filename'], PHPMailer::ENCODING_BASE64, $attachment['mime']);
+            }
 
             $mail->send();
             $this->logger->info('Email dispatched', [

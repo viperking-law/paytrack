@@ -7,8 +7,11 @@ use App\Controllers\CustomerController;
 use App\Controllers\Dashboard\DashboardController;
 use App\Controllers\InvoiceController;
 use App\Controllers\PaymentController;
+use App\Controllers\ReminderController;
+use App\Controllers\ReportController;
 use App\Controllers\Settings\SettingsController;
 use App\Controllers\Subscription\SubscriptionController;
+use App\Controllers\UploadController;
 use App\Middleware\AuthMiddleware;
 use App\Middleware\CsrfMiddleware;
 use App\Middleware\EmailVerifiedMiddleware;
@@ -95,3 +98,20 @@ $router->get('/payments', [PaymentController::class, 'index'], $tenantChain);
 $router->post('/invoices/{id}/payments', [PaymentController::class, 'storeForInvoice'], $verifiedTenantChain);
 $router->post('/payments/{id}/void', [PaymentController::class, 'void'], $verifiedTenantChain);
 $router->post('/payments/{id}/notes', [PaymentController::class, 'updateNotes'], $verifiedTenantChain);
+
+// Reminders & Invoice Email
+$router->get('/reminders', [ReminderController::class, 'index'], $tenantChain);
+$router->post('/reminders/schedule', [ReminderController::class, 'saveSchedule'], $verifiedTenantChain);
+$router->post('/reminders/template', [ReminderController::class, 'saveTemplate'], $verifiedTenantChain);
+$router->post('/invoices/{id}/remind', [ReminderController::class, 'sendManual'], $verifiedTenantChain);
+$router->post('/invoices/{id}/email', [ReminderController::class, 'emailInvoice'], $verifiedTenantChain);
+
+// Reports
+$router->get('/reports', [ReportController::class, 'index'], $tenantChain);
+$router->get('/reports/export/csv', [ReportController::class, 'exportCsv'], $tenantChain);
+$router->get('/reports/export/pdf', [ReportController::class, 'exportPdf'], $tenantChain);
+
+// Uploads
+$router->get('/uploads', [UploadController::class, 'index'], $tenantChain);
+$router->post('/uploads', [UploadController::class, 'store'], $verifiedTenantChain);
+$router->get('/uploads/{id}', [UploadController::class, 'download'], $tenantChain);

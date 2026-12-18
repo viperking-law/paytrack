@@ -22,6 +22,16 @@ $overdue = InvoiceService::isOverdue($invoice, (string) ($timezone ?? 'Europe/Am
             </form>
         <?php else: ?>
             <a href="/invoices/<?= $invId ?>/pdf" target="_blank" class="btn btn-sm btn-outline-dark"><i class="bi bi-file-earmark-pdf me-1"></i>Download PDF</a>
+            <?php if (in_array($invoice['status'], ['sent', 'partially_paid'], true)): ?>
+                <form method="post" action="/invoices/<?= $invId ?>/email" class="m-0">
+                    <?= Csrf::field() ?>
+                    <button type="submit" class="btn btn-sm btn-outline-primary">Email Invoice</button>
+                </form>
+                <form method="post" action="/invoices/<?= $invId ?>/remind" class="m-0">
+                    <?= Csrf::field() ?>
+                    <button type="submit" class="btn btn-sm btn-outline-warning">Send Reminder</button>
+                </form>
+            <?php endif; ?>
         <?php endif; ?>
         <form method="post" action="/invoices/<?= $invId ?>/duplicate" class="m-0">
             <?= Csrf::field() ?>

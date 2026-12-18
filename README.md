@@ -35,3 +35,30 @@ PayTrack is a multi-tenant SaaS for freelancers, contractors, agencies, tutors, 
    ```bash
    php tests/run.php
    ```
+5. Seed development data (refuses `APP_ENV=production`):
+   ```bash
+   php scripts/seed.php
+   ```
+6. Create the first platform administrator (CLI only):
+   ```bash
+   php scripts/create_admin.php --name="Admin" --email="admin@example.com" --password="<min-12-chars>"
+   ```
+
+## Scheduled Jobs (Cron / Windows Task Scheduler)
+
+- **Linux (`crontab -e`)**:
+  ```cron
+  */15 * * * * /usr/bin/php /path/to/paytrack/scripts/send_scheduled_reminders.php >> /path/to/paytrack/storage/logs/cron.log 2>&1
+  0 1 * * * /usr/bin/php /path/to/paytrack/scripts/expire_subscriptions_sync.php >> /path/to/paytrack/storage/logs/cron.log 2>&1
+  ```
+- **Windows Task Scheduler (XAMPP)**:
+  - Program/script: `C:\xampp\php\php.exe`
+  - Arguments: `-f "C:\xampp\htdocs\paytrack\scripts\send_scheduled_reminders.php"` (every 15 minutes) and `expire_subscriptions_sync.php` (daily at 01:00 UTC).
+
+## Production Hardening Checklist
+
+- Set `APP_ENV=production`, `APP_DEBUG=false`, `SESSION_SECURE=true` (HTTPS).
+- Point Apache `DocumentRoot` to `public/` (`AllowOverride All` so `.htaccess` blocks internal directories).
+- Ensure `bcmath`, `pdo_mysql`, `gd`, `fileinfo`, `mbstring`, `openssl`, `dom`, `xml` are enabled.
+- Verify `storage/` is writable by the web server user and not web-accessible.
+- Review [docs/dutch_tax_compliance.md](docs/dutch_tax_compliance.md) with a Dutch tax advisor before live invoicing.

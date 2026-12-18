@@ -10,6 +10,7 @@ use App\Helpers\Env;
 use App\Helpers\View;
 use Tests\Feature\AdminAuthorizationTest;
 use Tests\Feature\AuthAndVerificationTest;
+use Tests\Feature\AutomationAndReportingTest;
 use Tests\Feature\CoreBusinessTest;
 use Tests\Feature\TenantIsolationTest;
 use Tests\Support\TestRunner;
@@ -49,6 +50,7 @@ $exitCode = $runner->run([
     new TenantIsolationTest(),
     new AdminAuthorizationTest(),
     new CoreBusinessTest(),
+    new AutomationAndReportingTest(),
 ]);
 
 exit($exitCode);

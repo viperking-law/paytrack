@@ -15,6 +15,9 @@ use App\Helpers\View;
                 <li class="nav-item"><a class="nav-link" href="/customers">Customers</a></li>
                 <li class="nav-item"><a class="nav-link" href="/invoices">Invoices</a></li>
                 <li class="nav-item"><a class="nav-link" href="/payments">Payments</a></li>
+                <li class="nav-item"><a class="nav-link" href="/reminders">Reminders</a></li>
+                <li class="nav-item"><a class="nav-link" href="/reports">Reports</a></li>
+                <li class="nav-item"><a class="nav-link" href="/uploads">Documents</a></li>
                 <li class="nav-item"><a class="nav-link" href="/settings/business">Business</a></li>
                 <li class="nav-item"><a class="nav-link" href="/settings/vat">VAT Profile</a></li>
                 <li class="nav-item"><a class="nav-link" href="/subscription">Subscription</a></li>
