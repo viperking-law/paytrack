@@ -12,13 +12,15 @@ use App\Helpers\View;
         <div class="collapse navbar-collapse" id="ptNav">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item"><a class="nav-link" href="/dashboard">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="/customers">Customers</a></li>
+                <li class="nav-item"><a class="nav-link" href="/invoices">Invoices</a></li>
+                <li class="nav-item"><a class="nav-link" href="/payments">Payments</a></li>
                 <li class="nav-item"><a class="nav-link" href="/settings/business">Business</a></li>
                 <li class="nav-item"><a class="nav-link" href="/settings/vat">VAT Profile</a></li>
                 <li class="nav-item"><a class="nav-link" href="/subscription">Subscription</a></li>
-                <li class="nav-item"><a class="nav-link" href="/settings/profile">Profile</a></li>
             </ul>
             <div class="d-flex align-items-center gap-3 text-light">
-                <span class="small"><?= View::e((string) ($_SESSION['user_name'] ?? '')) ?></span>
+                <a class="text-light text-decoration-none small" href="/settings/profile"><?= View::e((string) ($_SESSION['user_name'] ?? '')) ?></a>
                 <form method="post" action="/logout" class="m-0">
                     <?= Csrf::field() ?>
                     <button type="submit" class="btn btn-outline-light btn-sm">Sign out</button>

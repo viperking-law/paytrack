@@ -3,7 +3,10 @@
 declare(strict_types=1);
 
 use App\Controllers\Auth\AuthController;
+use App\Controllers\CustomerController;
 use App\Controllers\Dashboard\DashboardController;
+use App\Controllers\InvoiceController;
+use App\Controllers\PaymentController;
 use App\Controllers\Settings\SettingsController;
 use App\Controllers\Subscription\SubscriptionController;
 use App\Middleware\AuthMiddleware;
@@ -67,3 +70,28 @@ $router->post('/settings/vat', [SettingsController::class, 'createVatProfile'], 
 $router->get('/subscription', [SubscriptionController::class, 'index'], $tenantChain);
 $router->post('/subscription/renewal-request', [SubscriptionController::class, 'requestRenewal'], $tenantChain);
 $router->post('/subscription/cancel', [SubscriptionController::class, 'cancel'], $tenantChain);
+
+// Customers
+$router->get('/customers', [CustomerController::class, 'index'], $tenantChain);
+$router->get('/customers/new', [CustomerController::class, 'create'], $verifiedTenantChain);
+$router->post('/customers', [CustomerController::class, 'store'], $verifiedTenantChain);
+$router->get('/customers/{id}/edit', [CustomerController::class, 'edit'], $tenantChain);
+$router->post('/customers/{id}/update', [CustomerController::class, 'update'], $verifiedTenantChain);
+
+// Invoices
+$router->get('/invoices', [InvoiceController::class, 'index'], $tenantChain);
+$router->get('/invoices/new', [InvoiceController::class, 'create'], $verifiedTenantChain);
+$router->post('/invoices', [InvoiceController::class, 'store'], $verifiedTenantChain);
+$router->get('/invoices/{id}', [InvoiceController::class, 'show'], $tenantChain);
+$router->get('/invoices/{id}/edit', [InvoiceController::class, 'edit'], $verifiedTenantChain);
+$router->post('/invoices/{id}/update', [InvoiceController::class, 'update'], $verifiedTenantChain);
+$router->post('/invoices/{id}/issue', [InvoiceController::class, 'issue'], $verifiedTenantChain);
+$router->post('/invoices/{id}/duplicate', [InvoiceController::class, 'duplicate'], $verifiedTenantChain);
+$router->post('/invoices/{id}/cancel', [InvoiceController::class, 'cancel'], $verifiedTenantChain);
+$router->get('/invoices/{id}/pdf', [InvoiceController::class, 'downloadPdf'], $tenantChain);
+
+// Payments
+$router->get('/payments', [PaymentController::class, 'index'], $tenantChain);
+$router->post('/invoices/{id}/payments', [PaymentController::class, 'storeForInvoice'], $verifiedTenantChain);
+$router->post('/payments/{id}/void', [PaymentController::class, 'void'], $verifiedTenantChain);
+$router->post('/payments/{id}/notes', [PaymentController::class, 'updateNotes'], $verifiedTenantChain);

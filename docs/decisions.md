@@ -28,3 +28,6 @@ This document records architectural decisions, environment findings, and phase p
   - Full test suite (`php tests/run.php`): 19 passed, 0 failed (including `AdminAuthorizationTest`: normal user denied & audited, plan assignment/suspension/reactivation, last-admin demotion guard).
 - **Legal Gate — `docs/dutch_tax_compliance.md` READY FOR REVIEW**:
   - Researched all 7 required Dutch VAT & invoicing topics from Belastingdienst (`belastingdienst.nl`, accessed 2026-12-09) and documented implications and open questions.
+- **Phase 2 (Core Business) — Gate D PASSED**:
+  - Migration `004_core_business.sql`, `CustomerRepository`, `InvoiceRepository`, `PaymentRepository`, `InvoiceService`, `PaymentService`, `PdfService`, controllers, views, and routes implemented.
+  - Full test suite (`php tests/run.php`): 22 passed, 0 failed (tax, snapshots, immutability, Starter 10-active-invoice limit + release on pay/cancel, partial payments, overpayment rejection, voiding, PDF-equals-DB & cross-tenant denial).

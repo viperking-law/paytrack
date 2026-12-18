@@ -7,8 +7,10 @@ require dirname(__DIR__) . '/vendor/autoload.php';
 use App\Core\BootstrapChecks;
 use App\Helpers\Config;
 use App\Helpers\Env;
+use App\Helpers\View;
 use Tests\Feature\AdminAuthorizationTest;
 use Tests\Feature\AuthAndVerificationTest;
+use Tests\Feature\CoreBusinessTest;
 use Tests\Feature\TenantIsolationTest;
 use Tests\Support\TestRunner;
 use Tests\Unit\EntitlementServiceTest;
@@ -18,6 +20,7 @@ use Tests\Unit\TaxServiceTest;
 $basePath = dirname(__DIR__);
 Env::load($basePath);
 Config::init($basePath . '/config');
+View::init($basePath . '/resources/views');
 
 if (Config::get('app.env') === 'production') {
     fwrite(STDERR, "Refusing to run tests in production environment.\n");
@@ -45,6 +48,7 @@ $exitCode = $runner->run([
     new AuthAndVerificationTest(),
     new TenantIsolationTest(),
     new AdminAuthorizationTest(),
+    new CoreBusinessTest(),
 ]);
 
 exit($exitCode);

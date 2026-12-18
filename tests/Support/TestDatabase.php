@@ -29,6 +29,12 @@ final class TestDatabase
     {
         $pdo->exec('SET FOREIGN_KEY_CHECKS = 0');
         foreach ([
+            'payments',
+            'invoice_tax_summaries',
+            'invoice_items',
+            'invoices',
+            'invoice_sequences',
+            'customers',
             'audit_logs',
             'business_vat_profiles',
             'renewal_requests',
